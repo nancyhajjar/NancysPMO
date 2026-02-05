@@ -1,0 +1,14 @@
+USE NancysPMO;
+GO
+
+CREATE TABLE dbo.AuditLog (
+    auditID INT IDENTITY(1,1) PRIMARY KEY,
+    tableName NVARCHAR(100) NOT NULL,
+    recordID INT NOT NULL,
+    columnName NVARCHAR(100) NOT NULL,
+    oldValue NVARCHAR(MAX) NULL,
+    newValue NVARCHAR(MAX) NULL,
+    changedBy SYSNAME NOT NULL DEFAULT SUSER_SNAME(),
+    changedAt DATETIME2 NOT NULL DEFAULT GETDATE()
+);
+GO
